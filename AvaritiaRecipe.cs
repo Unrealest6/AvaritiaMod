@@ -160,6 +160,31 @@ namespace AvaritiaMod
             }
             return this;
         }
+        public AvaritiaRecipe AddIngredients(Ingredient[] ingredients)
+        {
+            if (ingredients.Length > Size * Size)
+            {
+                throw new ArgumentOutOfRangeException(nameof(ingredients));
+            }
+            for (int y = 0; y < Size; y++)
+            {
+                for (int x = 0; x < Size; x++)
+                {
+                    if (ingredients.Length <= x + y * Size || ingredients[x + y * Size].items is not { } items)
+                    {
+                        continue;
+                    }
+                    foreach ((int, int) item in items)
+                    {
+                        if (item is { Item1: > 0, Item2: > 0 })
+                        {
+                            AddToSlot(x, y, item.Item1, item.Item2);
+                        }
+                    }
+                }
+            }
+            return this;
+        }
         public AvaritiaRecipe AddIngredients(Ingredient?[] ingredients)
         {
             if (ingredients.Length > Size * Size)
@@ -578,12 +603,17 @@ namespace AvaritiaMod
     }
     public readonly record struct Ingredient(IEnumerable<(int, int)> items)
     {
+        public Ingredient(IEnumerable<Item> values) : this(values.Select(item => (item.type, item.stack))) { }
+        public Ingredient(IEnumerable<int> values) : this(values.Select(item => (item, 1))) { }
         public static implicit operator Ingredient(int type) => new([(type, 1)]);
         public static implicit operator Ingredient((int, int) item) => new([(item.Item1, item.Item2)]);
         public static implicit operator Ingredient(Item item) => new([(item.type, item.stack)]);
-        public static implicit operator Ingredient(List<int> items) => new(items.Select(item => (item, 1)));
-        public static implicit operator Ingredient(List<(int, int)> items) => new(items.Select(item => (item.Item1, item.Item2)));
-        public static implicit operator Ingredient(List<Item> items) => new(items.Select(item => (item.type, item.stack)));
+        public static implicit operator Ingredient(int[] items) => new(items);
+        public static implicit operator Ingredient(Item[] items) => new(items);
+        public static implicit operator Ingredient((int, int)[] items) => new(items);
+        public static implicit operator Ingredient(List<int> items) => new(items);
+        public static implicit operator Ingredient(List<(int, int)> items) => new(items);
+        public static implicit operator Ingredient(List<Item> items) => new(items);
     }
     public readonly record struct RecipeSize : IBounded<byte>
     {

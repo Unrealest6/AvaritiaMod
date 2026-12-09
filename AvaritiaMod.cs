@@ -86,6 +86,164 @@ namespace AvaritiaMod
             /// <summary>客户端请求合成（数量与材料消耗由服务端按自己的槽位结算，产物回发到鼠标）</summary>
             RequestCraft = 20
         }
+        public override object? Call(params object[] args)
+        {
+            if (args is not { Length: > 0 } || args[0] is not string callName)
+            {
+                Warn("AvaritiaMod.Call: Invalid call, the parameter is empty or the first parameter is not a string");
+                return null;
+            }
+            switch (callName)
+            {
+                case "RegisterAvaritiaRecipe":
+                    {
+                        if (args.Length < 4)
+                        {
+                            AvaritiaRecipe recipe;
+                            switch (args[1])
+                            {
+                                case (int type, byte size):
+                                    {
+                                        recipe = new AvaritiaRecipe(type, size);
+                                        break;
+                                    }
+                                case (int type, byte size, int stack):
+                                    {
+                                        recipe = new AvaritiaRecipe(type, size, stack);
+                                        break;
+                                    }
+                                case (int type, byte size, int stack, bool isOrdered):
+                                    {
+                                        recipe = new AvaritiaRecipe(type, size, stack, isOrdered);
+                                        break;
+                                    }
+                                default:
+                                    {
+                                        Warn("AvaritiaMod.Call: Invalid call, parameters are incorrect or match failed");
+                                        return null;
+                                    }
+                            }
+                            try
+                            {
+                                switch (args[2])
+                                {
+                                    case int[] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with int[] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case (int, int)[] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with (int,int)[] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case Item[] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with Item[] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case List<Item> ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Count];
+                                            for (int i = 0; i < ingredients.Count; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with List<Item> ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case int[][] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with Item[][] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case Item[][] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with Item[][] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case (int, int)[][] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with (int, int)[][] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case List<int>[] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with List<int>[] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case List<(int, int)>[] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with List<(int, int)>[] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                    case List<Item>[] ingredients:
+                                        {
+                                            Ingredient[] ingredients1 = new Ingredient[ingredients.Length];
+                                            for (int i = 0; i < ingredients.Length; i++)
+                                            {
+                                                ingredients1[i] = ingredients[i];
+                                            }
+                                            Info("AvaritiaMod.Call: RegisterAvaritiaRecipe with List<Item>[] ingredients");
+                                            return recipe.AddIngredients(ingredients1).Register();
+                                        }
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                Error($"AvaritiaMod.Call: Exception occurred while registering recipe: {ex.Message}");
+                                return null;
+                            }
+                        }
+                        return null;
+                    }
+                default:
+                    {
+                        Warn("AvaritiaMod.Call: Invalid call, parameters are incorrect or match failed");
+                        return null;
+                    }
+            }
+        }
         public override void Load()
         {
             //先解绑再绑定，保证热重载时不会重复订阅

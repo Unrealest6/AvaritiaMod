@@ -309,6 +309,51 @@ Mods: {
 				DisplayName: Nether Star
 				Tooltip: ""
 			}
+
+			arkg: {
+				DisplayName: arkg
+				Tooltip: ""
+			}
+
+			qwxn: {
+				DisplayName: qwxn
+				Tooltip: ""
+			}
+
+			khla: {
+				DisplayName: khla
+				Tooltip: ""
+			}
+
+			rvvu: {
+				DisplayName: rvvu
+				Tooltip: ""
+			}
+
+			hxxf: {
+				DisplayName: hxxf
+				Tooltip: ""
+			}
+
+			jnmz: {
+				DisplayName: jnmz
+				Tooltip: ""
+			}
+
+			nxom: {
+				DisplayName: nxom
+				Tooltip: ""
+			}
+
+			opmh: {
+				DisplayName: opmh
+				Tooltip: ""
+			}
+
+			ulku: {
+				DisplayName: ulku
+				Tooltip: ""
+			}
 		}
 
 		Projectiles: {
